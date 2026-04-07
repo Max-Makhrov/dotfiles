@@ -1,0 +1,19 @@
+[user]
+	name = Max Makhrov
+	email = makhrov.max@gmail.com
+	username = Max-Makhrov
+[credential]
+	helper = store
+[safe]
+	directory = *
+[core]
+	excludesfile = C:\\Users\\Asus\\.global_gitignore
+[alias]
+	c = commit -am
+	b = switch -c
+	pu = push -u origin
+	ref = "!cat /c/Users/Asus/Documents/Code/git-ref.txt"
+	dl = "!f() { set -- $(git for-each-ref --sort=-committerdate refs/heads/ --format='%(refname:short)' | grep -vE '^(main|master|develop)$' | head -n 2); printf '\\n\\033[36mComparing %s to %s...\\033[0m\\n\\n' \"$2\" \"$1\"; git diff --stat \"$2\"..\"$1\"; }; f"
+	dls = "!f() { set -- $(git for-each-ref --sort=-committerdate refs/heads/ --format=\"%(refname:short)\" | grep -vE \"^(main|master|develop)$\" | head -n 2); printf \"\\n\\033[36mComparing %s to %s (src only)...\\033[0m\\n\\n\" \"$2\" \"$1\"; git diff --stat \"$2\"..\"$1\" -- src/; }; f"
+	dlf = "!f() { set -- $(git for-each-ref --sort=-committerdate refs/heads/ --format=\"%(refname:short)\" | grep -vE \"^(main|master|develop)$\" | head -n 2); printf \"\\n\\033[36mComparing %s to %s (src only, full diff)...\\033[0m\\n\\n\" \"$2\" \"$1\"; git diff \"$2\"..\"$1\" -- src/; }; f"
+
